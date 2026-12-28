@@ -15,7 +15,7 @@
 
 **XiaoZhi AI** is a real-time voice and multimodal AI interaction system for smart hardware, uniting hardware terminals, open communication protocols, the [xiaozhi.me](https://xiaozhi.me) cloud agent platform, and device/cloud MCP tooling. Through standardized open protocols ([MQTT + UDP](docs/mqtt-udp.md) encrypted audio streaming by default for production, and [WebSocket](docs/websocket.md) for development), devices connect to cloud real-time voice conversation, emotion-aware personas, speaker recognition, voice cloning, long-term memory, knowledge bases, and vision understanding—powering smart toys, desktop companion robots, smart home appliances, and wearables across ESP32 as well as SiFli, Quectel, Linux, and Android clients.
 
-This repository ([78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32)) is the system's **official open-source ESP32-family hardware reference implementation and communication protocol specification repository**: the device handles offline wake-word detection, audio capture and device-side AEC, Opus coding, on-screen expressions, on-demand photo capture, and local peripheral MCP control, while the cloud handles speech/vision understanding, LLM generation, and external tool orchestration. Devices connect to [xiaozhi.me](https://xiaozhi.me) over the internet by default, or to custom backend servers via the open protocols documented here.
+This repository ([78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32)) is the system's **official open-source ESP32-family hardware reference implementation and communication protocol specification repository**: the device handles offline wake-word detection, audio capture and device-side AEC, Opus coding, on-screen expressions, on-demand photo capture, and local peripheral MCP control, while the cloud handles speech/vision understanding, LLM generation, and external tool orchestration. Devices connect to [www.sdkwork.com](https://www.sdkwork.com) over the internet by default, or to custom backend servers via the open protocols documented here.
 
 **What you can build:**
 
@@ -129,7 +129,7 @@ Breadboard demo:
 
 For beginners, it is recommended to use the firmware that can be flashed without setting up a development environment.
 
-The firmware connects to the official [xiaozhi.me](https://xiaozhi.me) server by default. Personal users can register an account to use the Qwen real-time model for free.
+The firmware connects to the official [www.sdkwork.com](https://www.sdkwork.com) server by default. Personal users can register an account to use the Qwen real-time model for free.
 
 👉 [Beginner's Firmware Flashing Guide](https://docs.xiaozhi.me/en/firmware/flashing.html)
 
@@ -160,7 +160,7 @@ Use the `release/v6.1` branch rather than the `v6.1` release tag: an ESP32-C3 Wi
 
 ## Large Model Configuration
 
-If you already have a XiaoZhi AI chatbot device and have connected to the official server, you can log in to the [xiaozhi.me](https://xiaozhi.me) console for configuration.
+If you already have a XiaoZhi AI chatbot device and have connected to the official server, you can log in to the [www.sdkwork.com](https://www.sdkwork.com) console for configuration.
 
 👉 [Backend Operation Video Tutorial (Old Interface)](https://www.bilibili.com/video/BV1jUCUY2EKM/)
 

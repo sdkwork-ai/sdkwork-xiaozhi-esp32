@@ -8,9 +8,9 @@ OTA 接口提供连接配置、激活信息及可选固件 URL，固件二进制
 
 | 地址示例 | 用途 |
 |---|---|
-| `POST /xiaozhi/ota/` | 查询配置、固件。 |
-| `POST /xiaozhi/ota/activate` | 查询、完成激活。 |
-| 可选的 `GET /xiaozhi/ota/` | 服务健康检查，响应不是 POST 配置。 |
+| `POST /app/v3/api/iot/device_ota` | 查询配置、固件。 |
+| `POST /app/v3/api/iot/device_ota/activate` | 查询、完成激活。 |
+| 可选的 `GET /app/v3/api/iot/device_ota` | 服务健康检查，响应不是 POST 配置。 |
 
 路径前缀由部署决定。固件优先使用合法的 `wifi.ota_url`，否则使用 `CONFIG_OTA_URL`；
 激活地址在其后追加 `activate`，必要时补斜杠。
@@ -58,7 +58,7 @@ sequenceDiagram
 它不能由固件版本派生。正文 `uuid` 必须与请求头一致，也不能替代必填请求头。
 
 ```http
-POST /xiaozhi/ota/ HTTP/1.1
+POST /app/v3/api/iot/device_ota HTTP/1.1
 Device-Id: 02:00:00:00:00:01
 Client-Id: 11111111-2222-4333-8444-555555555555
 User-Agent: example-wifi-board/2.5.4
@@ -303,7 +303,7 @@ HTTP `200`：绑定完成：
 将上方请求正文保存为 `ota-request.json` 后，可做基本请求测试：
 
 ```sh
-curl --request POST 'https://ota.example.com/xiaozhi/ota/' \
+curl --request POST 'https://ota.example.com/app/v3/api/iot/device_ota' \
   --header 'Content-Type: application/json' \
   --header 'Device-Id: 02:00:00:00:00:01' \
   --header 'Client-Id: 11111111-2222-4333-8444-555555555555' \

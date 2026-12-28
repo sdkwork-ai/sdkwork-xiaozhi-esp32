@@ -9,9 +9,9 @@ Firmware binaries are downloaded separately. This guide describes the device-fac
 
 | Endpoint example | Use |
 |---|---|
-| `POST /xiaozhi/ota/` | Query configuration and firmware. |
-| `POST /xiaozhi/ota/activate` | Check/complete activation. |
-| `GET /xiaozhi/ota/`, if offered | Service health; its response is not the POST configuration. |
+| `POST /app/v3/api/iot/device_ota` | Query configuration and firmware. |
+| `POST /app/v3/api/iot/device_ota/activate` | Check/complete activation. |
+| `GET /app/v3/api/iot/device_ota`, if offered | Service health; its response is not the POST configuration. |
 
 The prefix is deployment-specific. Firmware uses a valid saved `wifi.ota_url`, otherwise
 `CONFIG_OTA_URL`; activation appends `activate`, inserting a slash when needed.
@@ -61,7 +61,7 @@ clearing those settings creates a new identity. It is not derived from the firmw
 A body `uuid` must match this header and cannot replace it.
 
 ```http
-POST /xiaozhi/ota/ HTTP/1.1
+POST /app/v3/api/iot/device_ota HTTP/1.1
 Device-Id: 02:00:00:00:00:01
 Client-Id: 11111111-2222-4333-8444-555555555555
 User-Agent: example-wifi-board/2.5.4
@@ -323,7 +323,7 @@ Services should use HTTP error statuses; firmware does not require a particular 
 Save the request body above as `ota-request.json` for a smoke test:
 
 ```sh
-curl --request POST 'https://ota.example.com/xiaozhi/ota/' \
+curl --request POST 'https://ota.example.com/app/v3/api/iot/device_ota' \
   --header 'Content-Type: application/json' \
   --header 'Device-Id: 02:00:00:00:00:01' \
   --header 'Client-Id: 11111111-2222-4333-8444-555555555555' \

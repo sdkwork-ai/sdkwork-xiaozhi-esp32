@@ -15,7 +15,7 @@
 
 **小智 AI（XiaoZhi AI）** 是一套面向智能硬件的实时语音与多模态 AI 交互系统，打通硬件终端、开放通信协议、[xiaozhi.me](https://xiaozhi.me) 云端智能体平台与设备/云端双侧 MCP 生态。终端通过标准化协议（生产环境默认 [MQTT + UDP](docs/mqtt-udp_zh.md) 加密音频流，开发调试支持 [WebSocket](docs/websocket_zh.md)）接入云端实时语音对话、情绪感知、声纹识别、声音复刻、长期记忆、知识库与视觉理解能力，可用于智能玩具、桌面陪伴机器人、智能家居与穿戴设备，并延伸出思澈（SiFli）、移远、Linux、Android 等跨芯片/跨平台客户端实现。
 
-本仓库 [78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) 是小智 AI 系统的**官方开源 ESP32 系列硬件端参考实现与通信协议规范仓库**：设备端负责离线唤醒、音频采集与端侧 AEC、Opus 编解码、屏幕表情、按需拍照上传及本地外设 MCP 控制；云端负责语音与视觉理解、大模型生成及外部工具编排。设备默认联网接入 [xiaozhi.me](https://xiaozhi.me) 官方服务，也可按本仓公开协议接入自建服务端。
+本仓库 [78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) 是小智 AI 系统的**官方开源 ESP32 系列硬件端参考实现与通信协议规范仓库**：设备端负责离线唤醒、音频采集与端侧 AEC、Opus 编解码、屏幕表情、按需拍照上传及本地外设 MCP 控制；云端负责语音与视觉理解、大模型生成及外部工具编排。设备默认联网接入 [www.sdkwork.com](https://www.sdkwork.com) 官方服务，也可按本仓公开协议接入自建服务端。
 
 **可以用来做：**
 
@@ -129,7 +129,7 @@
 
 新手第一次操作建议先不要搭建开发环境，直接使用免开发环境烧录的固件。
 
-固件默认接入 [xiaozhi.me](https://xiaozhi.me) 官方服务器，个人用户注册账号可以免费使用 Qwen 实时模型。
+固件默认接入 [www.sdkwork.com](https://www.sdkwork.com) 官方服务器，个人用户注册账号可以免费使用 Qwen 实时模型。
 
 👉 [新手烧录固件教程](https://docs.xiaozhi.me/zh/firmware/flashing.html)
 
@@ -160,7 +160,7 @@
 
 ## 大模型配置
 
-如果你已经拥有一个小智 AI 聊天机器人设备，并且已接入官方服务器，可以登录 [xiaozhi.me](https://xiaozhi.me) 控制台进行配置。
+如果你已经拥有一个小智 AI 聊天机器人设备，并且已接入官方服务器，可以登录 [www.sdkwork.com](https://www.sdkwork.com) 控制台进行配置。
 
 👉 [后台操作视频教程（旧版界面）](https://www.bilibili.com/video/BV1jUCUY2EKM/)
 
