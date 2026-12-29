@@ -53,6 +53,7 @@ sequenceDiagram
 | `Content-Type` | `application/json`。 |
 | `Activation-Version` | 无可用文本序列号时为 `1`，否则为 `2`。 |
 | `Serial-Number` | 配置的 eFuse 字段存在可用序列号时发送。 |
+| `Authorization` | 可选：使用此前响应返回的 `websocket.token` 组成 `Bearer <token>`，在后续 OTA/激活查询中发送。 |
 
 `Client-Id` 只生成、持久化一次，普通重启、重连和保留 NVS 的 OTA 均保持不变；清除设置后才产生新身份。
 它不能由固件版本派生。正文 `uuid` 必须与请求头一致，也不能替代必填请求头。
@@ -283,6 +284,7 @@ HTTP `200`：绑定完成：
 - 匹配实际板型、芯片、flash 和空闲 OTA 分区大小。板型身份属于 OTA 兼容接口；assets 使用独立路径、产物。
 - 版本使用点分整数，不支持 `-beta` 等后缀；额外分段会视为更新（`2.5.4.0` 比 `2.5.4` 新），需统一格式。
 - 数值 `firmware.force: 1` 配合字符串 version/URL 可覆盖版本比较，包括同版或旧版。
+- 固件下载地址必须是 HTTPS。固件产物存储在云对象存储时，应返回短时有效的预签名 HTTPS URL，让设备直接从对象存储下载，不由应用服务代理固件流量。
 - 二进制 GET 需要 HTTP `200` 和已知、非零 Content-Length。固件写入空闲分区，经 ESP-IDF 校验、设置启动分区后重启。
 - 下次成功查询版本时，将待验证镜像标记有效。当前响应没有被固件读取的独立下载镜像校验和/签名字段。
 

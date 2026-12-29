@@ -55,6 +55,7 @@ a returned code/challenge keeps the application in its activation loop.
 | `Content-Type` | `application/json`. |
 | `Activation-Version` | `1` without a usable textual serial number, otherwise `2`. |
 | `Serial-Number` | Present when the configured eFuse field supplies a usable serial number. |
+| `Authorization` | Optional: `Bearer <token>` from a previously returned `websocket.token`; sent on later OTA/activation polls. |
 
 Generate and persist `Client-Id` once. Normal reboot, reconnect and OTA preserving NVS keep it;
 clearing those settings creates a new identity. It is not derived from the firmware version.
@@ -300,6 +301,9 @@ When selecting an update, replace the response's `firmware` object with:
 - Versions are dot-separated integers; suffixes such as `-beta` are unsupported. Extra components
   count as newer (`2.5.4.0` versus `2.5.4`), so keep a consistent format.
 - Numeric `firmware.force: 1`, with string version/URL, overrides comparison, including equal or older versions.
+- Firmware download URLs must be HTTPS. When the firmware artifact lives in cloud object storage,
+  return a short-lived presigned HTTPS URL so the device downloads directly from object storage
+  instead of proxying bytes through the application service.
 - Binary GET must return `200` and a known nonzero Content-Length. Firmware writes the inactive
   partition, validates the image with ESP-IDF, selects it for boot and reboots on success.
 - The next successful version check marks a pending image valid. This response defines no separate
