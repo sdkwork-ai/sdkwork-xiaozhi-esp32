@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "standard": "OPEN_LIBS_SPEC.md",
+  "repository": "sdkwork-xiaozhi-esp32",
+  "exceptions": [
+    {
+      "path": "scripts/download_github_runs.py",
+      "capability": "release.github-artifact-download",
+      "providers": [
+        "github"
+      ],
+      "reason": "Local maintainer script downloads GitHub Actions artifacts with a personal token; sdkwork-open-libs is a Rust library workspace and this Python helper is not part of the product runtime.",
+      "owner": "sdkwork-xiaozhi-esp32 maintainers",
+      "expires": "2027-06-30",
+      "replacement": "Replace the helper with the GitHub CLI or a generated SDK bridge when the release tooling is next refactored."
+    }
+  ]
+}

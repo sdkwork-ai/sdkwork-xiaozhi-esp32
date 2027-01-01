@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# open-libs-exception: local GitHub Actions artifact helper; see specs/open-libs-exceptions.json
 """
 Download GitHub Actions artifacts and rename them with version numbers.
 
