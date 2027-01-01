@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# open-libs-exception: local GitHub Actions artifact helper; see specs/open-libs-exceptions.json
 """
 Download GitHub Actions artifacts and rename them with version numbers.
 
@@ -68,7 +67,7 @@ def get_artifacts(owner: str, repo: str, run_id: str, token: str) -> list[dict]:
     per_page = 100  # Maximum allowed by GitHub API
     
     while True:
-        url = f"https://api.github.com/repos/{owner}/{repo}/actions/runs/{run_id}/artifacts"
+        url = f"{GITHUB_API_BASE}/repos/{owner}/{repo}/actions/runs/{run_id}/artifacts"
         params = {
             "page": page,
             "per_page": per_page
