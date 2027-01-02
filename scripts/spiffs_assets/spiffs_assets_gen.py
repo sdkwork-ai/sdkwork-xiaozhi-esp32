@@ -20,6 +20,11 @@ from typing import List
 from pathlib import Path
 from packaging import version
 
+_SCRIPTS_DIR = Path(__file__).resolve().parent.parent
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+from generated.provider_base_urls import GITHUB_RAW_SOURCE_BASE  # noqa: E402
+
 sys.dont_write_bytecode = True
 
 GREEN = '\033[1;32m'
@@ -226,7 +231,7 @@ def handle_lvgl_version_v9(input_file: str, input_dir: str,
     """
 
     convert_file = os.path.join(convert_path, 'LVGLImage.py')
-    lvgl_image_url = 'https://raw.githubusercontent.com/lvgl/lvgl/master/scripts/LVGLImage.py'
+    lvgl_image_url = f'{GITHUB_RAW_SOURCE_BASE}/lvgl/lvgl/master/scripts/LVGLImage.py'
 
     download_v9_script(url=lvgl_image_url, destination=convert_file)
     lvgl_script = Path(convert_file)
